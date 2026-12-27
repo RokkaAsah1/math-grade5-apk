@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>期末冲刺大作战 · 五年级上册数学（新人教版）</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- 顶部状态栏 -->
+  <header class="topbar">
+    <div class="brand" id="btn-home" role="button" tabindex="0">
+      <div class="brand-badge">🚀</div>
+      <div class="brand-info">
+        <h1>期末冲刺大作战</h1>
+        <p>新人教版 · 五年级上册数学 期末复习游戏</p>
+      </div>
+    </div>
+
+    <div class="status-pills">
+      <div class="pill pill-rank" title="当前冲刺段位">
+        <span>🏅</span>
+        <strong id="ui-rank">冲刺新星</strong>
+      </div>
+      <div class="pill pill-star" title="单元通关总星数">
+        <span>⭐</span>
+        <strong id="ui-stars">0</strong><span>/21</span>
+      </div>
+      <div class="pill pill-xp" title="累计冲刺积分">
+        <span>⚡</span>
+        <strong id="ui-xp">0</strong><span>分</span>
+      </div>
+      <button class="icon-btn" id="btn-sound" title="开关音效" aria-label="开关音效">🔊</button>
+    </div>
+  </header>
+
+  <!-- 主导航 -->
+  <nav class="main-nav" id="main-nav">
+    <button class="nav-btn active" data-view="map">🗺️ 单元冲刺</button>
+    <button class="nav-btn" data-view="traps">🎯 易错狙击</button>
+    <button class="nav-btn" data-view="mock">🏆 期末模考</button>
+    <button class="nav-btn" data-view="guide">📖 考前宝典</button>
+    <button class="nav-btn" data-view="mistakes">
+      📕 错题本 <span class="badge hidden" id="ui-mistake-badge">0</span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- 视图 1：七大单元冲刺地图 -->
+    <section id="view-map" class="view active">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="hero-chip">新人教版五年级上册 · 1~7单元全覆盖</div>
+          <h2>冲刺期末 100 分，每天闯两关！</h2>
+          <p>紧扣人教版五上期末高频考点：小数乘除法、数对位置、可能性、简易方程、多边形面积与植树问题。内置<strong>图形配图 + 演草纸 + 分步解析</strong>。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="btn-continue">🚀 继续下一关</button>
+            <button class="btn btn-amber" id="btn-quick-mock">🏆 直接来套期末模考</button>
+          </div>
+        </div>
+        <div class="hero-stats-box">
+          <div class="mini-stat">
+            <span class="mini-num" id="stat-total-q">0</span>
+            <span class="mini-label">已刷好题</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-num" id="stat-acc">0%</span>
+            <span class="mini-label">总正确率</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-num" id="stat-streak">0</span>
+            <span class="mini-label">最高连对</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-num" id="stat-best-mock">--</span>
+            <span class="mini-label">模考最高分</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>📚 七大单元冲刺营</h3>
+        <span class="section-tip">每关 8 题，答对 ≥6 题获 2 星，全对获 3 星！</span>
+      </div>
+      <div class="units-grid" id="units-grid"></div>
+    </section>
+
+    <!-- 视图 2：期末高频易错狙击 -->
+    <section id="view-traps" class="view">
+      <div class="feature-panel trap-panel">
+        <div class="feature-icon">🎯</div>
+        <h2>期末高频易错题狙击战</h2>
+        <p>专攻五年级上册期末试卷最容易丢分的 10 大“陷阱”，把平时粗心错的分数全部抢回来！</p>
+        <div class="trap-tags">
+          <span>⚠️ a² 与 2a 混淆</span>
+          <span>⚠️ 进一法 vs 去尾法</span>
+          <span>⚠️ 三角形/梯形忘÷2</span>
+          <span>⚠️ 已知面积反求高</span>
+          <span>⚠️ 植树“两旁”忘×2</span>
+          <span>⚠️ 分段计费进一</span>
+          <span>⚠️ 积/商大小规律</span>
+          <span>⚠️ 平行四边形对应高</span>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-primary btn-lg" id="btn-start-traps">🔥 开始 10 题易错狙击</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 3：期末全真模拟考场 -->
+    <section id="view-mock" class="view">
+      <div class="feature-panel mock-panel">
+        <div class="feature-icon">🏆</div>
+        <h2>五年级上册 · 期末全真模拟考场</h2>
+        <p>严格按照新人教版五上期末分值权重组卷（15 题，满分 100 分），考完自动生成<strong>薄弱单元诊断报告</strong>。</p>
+        <div class="mock-config">
+          <label>选择考试计时：</label>
+          <div class="seg-group" id="mock-time-group">
+            <button class="seg-btn active" data-min="15">⏱️ 15 分钟冲刺</button>
+            <button class="seg-btn" data-min="20">⏱️ 20 分钟标准</button>
+            <button class="seg-btn" data-min="0">♾️ 不限时练习</button>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-amber btn-lg" id="btn-start-mock">📝 立即开考（满分100分）</button>
+        </div>
+
+        <div class="mock-history" id="mock-history-box">
+          <h4>📈 最近模拟考成绩</h4>
+          <div id="mock-history-list" class="history-list">暂无模考记录，快来完成你的第一套期末模拟卷吧！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 4：考前知识点宝典 -->
+    <section id="view-guide" class="view">
+      <div class="section-head">
+        <h3>📖 五年级上册 · 期末考前速记宝典</h3>
+        <span class="section-tip">考前 5 分钟过一遍，公式与易错点牢记于心</span>
+      </div>
+      <div class="guide-list" id="guide-list"></div>
+    </section>
+
+    <!-- 视图 5：错题本 -->
+    <section id="view-mistakes" class="view">
+      <div class="section-head">
+        <h3>📕 错题消灭战</h3>
+        <div class="head-actions">
+          <button class="btn btn-primary" id="btn-retry-mistakes">⚔️ 一键重练错题</button>
+          <button class="btn btn-ghost" id="btn-clear-mistakes">🗑️ 清空错题本</button>
+        </div>
+      </div>
+      <div id="mistakes-container" class="mistakes-list"></div>
+    </section>
+
+    <!-- 视图 6：答题战斗界面 -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-header">
+        <button class="btn btn-ghost btn-sm" id="btn-quit-quiz">← 退出</button>
+        <div class="quiz-title-wrap">
+          <span class="quiz-mode-name" id="quiz-mode-name">第一单元：小数乘法</span>
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+        </div>
+        <div class="quiz-meta">
+          <span class="meta-chip" id="quiz-counter">1 / 8</span>
+          <span class="meta-chip timer-chip hidden" id="quiz-timer">15:00</span>
+          <span class="meta-chip combo-chip hidden" id="quiz-combo">🔥 连对 x2</span>
+          <button class="btn btn-outline btn-sm" id="btn-toggle-scratch">✏️ 演草纸</button>
+        </div>
+      </div>
+
+      <div class="quiz-workspace" id="quiz-workspace">
+        <div class="quiz-card">
+          <div class="q-badges">
+            <span class="q-unit-badge" id="q-unit-badge">小数乘法</span>
+            <span class="q-tag-badge" id="q-tag-badge">简便运算</span>
+            <span class="q-trap-badge hidden" id="q-trap-badge">⚠️ 高频易错</span>
+            <span class="q-pts-badge hidden" id="q-pts-badge">6分</span>
+          </div>
+
+          <div class="q-body">
+            <div class="q-prompt" id="q-prompt">题目加载中...</div>
+            <div class="q-visual hidden" id="q-visual"></div>
+          </div>
+
+          <!-- 选择题区 -->
+          <div class="options-grid" id="q-options"></div>
+
+          <!-- 填空/解方程输入区 -->
+          <div class="input-answer-box hidden" id="q-input-box">
+            <label for="q-input-field" id="q-input-label">x = </label>
+            <input type="text" id="q-input-field" class="q-input" inputmode="decimal" placeholder="输入答案数字" autocomplete="off" />
+            <button class="btn btn-primary" id="btn-submit-input">提交答案</button>
+          </div>
+
+          <!-- 答题反馈与分步解析 -->
+          <div class="feedback-box hidden" id="q-feedback">
+            <div class="feedback-head">
+              <strong id="fb-title">回答正确！</strong>
+              <span id="fb-xp">+15 积分</span>
+            </div>
+            <p class="fb-explain" id="fb-explain"></p>
+            <div class="fb-actions">
+              <button class="btn btn-primary" id="btn-next-q">下一题 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 内置手写演草纸 -->
+        <aside class="scratch-panel hidden" id="scratch-panel">
+          <div class="scratch-head">
+            <span>✏️ 数学演草纸</span>
+            <div class="scratch-tools">
+              <button class="color-dot active" data-color="#1E293B" style="background:#1E293B" title="黑笔"></button>
+              <button class="color-dot" data-color="#2563EB" style="background:#2563EB" title="蓝笔"></button>
+              <button class="color-dot" data-color="#DC2626" style="background:#DC2626" title="红笔"></button>
+              <button class="btn btn-ghost btn-xs" id="btn-clear-scratch">清空</button>
+            </div>
+          </div>
+          <canvas id="scratch-canvas" width="320" height="360"></canvas>
+          <p class="scratch-hint">可用鼠标或手指在草稿纸上列竖式、解方程</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 视图 7：结算成绩单 -->
+    <section id="view-result" class="view">
+      <div class="result-card">
+        <div class="result-top">
+          <div class="result-stars" id="res-stars">⭐⭐⭐</div>
+          <h2 id="res-title">太棒了！闯关成功！</h2>
+          <p id="res-subtitle">你已完成本轮期末冲刺训练</p>
+        </div>
+
+        <div class="result-metrics">
+          <div class="metric-box">
+            <span class="m-val" id="res-score">100</span>
+            <span class="m-lbl" id="res-score-lbl">正确率</span>
+          </div>
+          <div class="metric-box">
+            <span class="m-val" id="res-correct">8/8</span>
+            <span class="m-lbl">答对题数</span>
+          </div>
+          <div class="metric-box">
+            <span class="m-val" id="res-xp">+120</span>
+            <span class="m-lbl">获得积分</span>
+          </div>
+          <div class="metric-box">
+            <span class="m-val" id="res-time">01:32</span>
+            <span class="m-lbl">用时</span>
+          </div>
+        </div>
+
+        <!-- 薄弱点分析 -->
+        <div class="diagnosis-box hidden" id="res-diagnosis">
+          <h4>🔍 本次各单元掌握诊断</h4>
+          <div id="res-unit-bars" class="unit-bars"></div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary btn-lg" id="btn-res-retry">🔄 再刷一组新题</button>
+          <button class="btn btn-amber hidden" id="btn-res-weak">🎯 强化薄弱单元</button>
+          <button class="btn btn-ghost" id="btn-res-home">🗺️ 返回冲刺地图</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 单元知识点速记弹窗 -->
+  <div class="modal-backdrop hidden" id="modal-knowledge" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="mk-title">单元知识点速记</h3>
+        <button class="icon-btn" id="mk-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="mk-body"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="mk-cancel">先看看</button>
+        <button class="btn btn-primary" id="mk-start">记住啦，开始闯关！🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>新人教版五年级上册数学 · 期末冲刺大作战</span>
+    <button class="link-btn" id="btn-reset-all">重置学习记录</button>
+  </footer>
+
+  <script src="audio.js"></script>
+  <script src="knowledge.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
